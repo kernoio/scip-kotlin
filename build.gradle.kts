@@ -5,7 +5,7 @@ import groovy.lang.Closure
 import org.gradle.jvm.toolchain.internal.CurrentJvmToolchainSpec
 
 plugins {
-    kotlin("jvm") version "2.2.0"
+    kotlin("jvm") version "2.3.20"
     id("com.github.johnrengelman.shadow") version "8.1.1"
     id("com.palantir.git-version") version "3.1.0"
     id("io.github.gradle-nexus.publish-plugin") version "1.1.0"
@@ -68,15 +68,16 @@ allprojects {
     afterEvaluate {
         kotlin {
             compilerOptions {
-                jvmTarget = JvmTarget.JVM_1_8
+                jvmTarget = JvmTarget.JVM_17
             }
             jvmToolchain {
-                (this as JavaToolchainSpec).languageVersion.set(JavaLanguageVersion.of(8))
+                (this as JavaToolchainSpec).languageVersion.set(JavaLanguageVersion.of(17))
             }
         }
 
         tasks.withType<JavaCompile> {
-            sourceCompatibility = "1.8"
+            sourceCompatibility = "17"
+            targetCompatibility = "17"
         }
     }
 }

@@ -11,6 +11,8 @@ import org.jetbrains.kotlin.fir.extensions.FirExtensionRegistrarAdapter
 @ExperimentalContracts
 class AnalyzerRegistrar(private val callback: (Semanticdb.TextDocument) -> Unit = {}) :
     CompilerPluginRegistrar() {
+    override val pluginId: String = "semanticdb-kotlinc"
+
     override fun ExtensionStorage.registerExtensions(configuration: CompilerConfiguration) {
         FirExtensionRegistrarAdapter.registerExtension(
             AnalyzerFirExtensionRegistrar(sourceroot = configuration[KEY_SOURCES]!!)
