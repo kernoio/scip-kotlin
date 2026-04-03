@@ -80,7 +80,7 @@ class SemanticdbTextDocumentBuilder(
                         .filterNotNull()
                         .flatMap { cache[it] }
                 is FirFunctionSymbol<*> ->
-                    firBasedSymbol.directOverriddenSymbolsSafe(context).flatMap { cache[it] }
+                    with(context) { firBasedSymbol.directOverriddenSymbolsSafe() }.flatMap { cache[it] }
                 else -> emptyList<Symbol>().asIterable()
             }
         return SymbolInformation {
@@ -204,8 +204,8 @@ class SemanticdbTextDocumentBuilder(
             when (firBasedSymbol) {
                 is FirClassSymbol -> firBasedSymbol.classId.shortClassName.asString()
                 is FirPropertyAccessorSymbol -> firBasedSymbol.fir.propertySymbol.name.asString()
-                is FirFunctionSymbol -> firBasedSymbol.callableId.callableName.asString()
-                is FirPropertySymbol -> firBasedSymbol.callableId.callableName.asString()
+                is FirFunctionSymbol -> firBasedSymbol.callableId?.callableName?.asString() ?: firBasedSymbol.name.asString()
+                is FirPropertySymbol -> firBasedSymbol.callableId?.callableName?.asString() ?: firBasedSymbol.name.asString()
                 is FirVariableSymbol -> firBasedSymbol.name.asString()
                 else -> firBasedSymbol.toString()
             }
